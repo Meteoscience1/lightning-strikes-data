@@ -118,7 +118,7 @@ def parse_goes_glm_bucket(bucket_name, lookback_minutes=5):
     # Sort files chronologically (they contain timestamp in the filename)
     file_paths.sort()
     
-    # Filename format: OR_GLM-L2-LCFA_G16_sYYYYJJJHHMMSS...
+    # Filename format: OR_GLM-L2-LCFA_G19_sYYYYJJJHHMMSS...
     # We filter files whose start time is within our lookback window
     cutoff_time = now - datetime.timedelta(minutes=lookback_minutes)
     target_files = []
@@ -306,13 +306,13 @@ def main():
     # 1. Download existing strikes
     existing_strikes = download_existing_strikes()
     
-    # 2. Parse NOAA GOES-16 (East) and GOES-18 (West)
+    # 2. Parse NOAA GOES-19 (East) and GOES-18 (West)
     new_strikes = []
     
     try:
-        new_strikes.extend(parse_goes_glm_bucket("noaa-goes16", lookback_minutes=3))
+        new_strikes.extend(parse_goes_glm_bucket("noaa-goes19", lookback_minutes=3))
     except Exception as e:
-        print(f"Error fetching GOES-16: {e}")
+        print(f"Error fetching GOES-19: {e}")
         
     try:
         new_strikes.extend(parse_goes_glm_bucket("noaa-goes18", lookback_minutes=3))

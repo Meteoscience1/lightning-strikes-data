@@ -4,7 +4,7 @@ Public data feed for the **LightningSentry** mobile app (formerly "Lightning Det
 
 `recent_strikes.json` is regenerated every 10 minutes by `.github/workflows/pipeline.yml`, which runs `cron_pipeline.py`:
 
-- Pulls real-time lightning flash data from **NOAA GOES-16/18 GLM** (Geostationary Lightning Mapper) via public, anonymous AWS S3 buckets — no credentials required.
+- Pulls real-time lightning flash data from **NOAA GOES-19/18 GLM** (Geostationary Lightning Mapper) via public, anonymous AWS S3 buckets — no credentials required.
 - Optionally supplements with **EUMETSAT MTG-LI** if `EUMETSAT_CONSUMER_KEY`/`SECRET` repo secrets are set (skipped otherwise).
 - Deduplicates and keeps strikes from the last 30 minutes.
 
